@@ -8,7 +8,8 @@ describe("Servidor de produção", () => {
     const html = await resposta.text();
 
     expect(resposta.status).toBe(200);
-    expect(html).toContain("Em Construção");
+    // Procura no <h1>, porque o <title> da página também contém esse texto.
+    expect(html).toMatch(/<h1[^>]*>Em Construção<\/h1>/);
   });
 
   test("um endereço que não existe retorna 404", async () => {
