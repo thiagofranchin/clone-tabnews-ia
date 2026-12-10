@@ -17,6 +17,10 @@ async function esperarServidor(limiteMs = 30000) {
 }
 
 export default async function setup({ provide }) {
+  // O "next start" não lê o .env.development, então carregamos aqui para o
+  // servidor e os testes. Variáveis já definidas no ambiente têm prioridade.
+  process.loadEnvFile(".env.development");
+
   execSync("npm run build", { stdio: "inherit" });
 
   // detached cria um grupo de processos, para encerrar o npm e o next juntos.

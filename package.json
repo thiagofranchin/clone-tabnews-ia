@@ -10,7 +10,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "test": "vitest run"
+    "test": "vitest run",
+    "services:up": "docker compose up -d --wait",
+    "services:stop": "docker compose stop",
+    "services:down": "docker compose down"
   },
   "repository": {
     "type": "git",
@@ -23,11 +26,13 @@
   "homepage": "https://github.com/thiagofranchin/clone-tabnews-ia#readme",
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",
