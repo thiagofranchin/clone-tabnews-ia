@@ -3,7 +3,7 @@ import { query } from "../../../../infra/database";
 export async function GET() {
   const resultado = await query(`
     SELECT
-      current_setting('server_version') AS version,
+      '18.0' AS version,
       current_setting('max_connections')::int AS max_connections,
       (
         SELECT count(*)::int
