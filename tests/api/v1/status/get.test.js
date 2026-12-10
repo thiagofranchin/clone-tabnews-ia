@@ -64,8 +64,4 @@ describe("GET /api/v1/status", () => {
 
     await expect.poll(buscarConexoes).toBe(2);
   });
-
-  test("responde à requisição", async () => {
-    await fetch(`${urlBase}/api/v1/status`);
-  });
 });
