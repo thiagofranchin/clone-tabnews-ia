@@ -16,3 +16,16 @@ O TabNews é uma comunidade de conteúdo sobre programação e tecnologia, onde 
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
+- `npm test`: faz o build, sobe o servidor e roda os testes (exige o banco no ar)
+- `npm run services:up`: sobe o Postgres local no Docker
+- `npm run services:stop`: para o Postgres local
+- `npm run services:down`: remove o container (os dados ficam no volume)
+
+## Banco de dados
+
+Postgres 19.0 rodando no Docker (`compose.yaml`). As credenciais do banco local ficam em `.env.development`.
+
+## Testes
+
+- Toda rota precisa de um teste E2E, que acessa o servidor e o banco de verdade, sem mocks.
+- Os testes ficam em `tests/`, espelhando o caminho da rota. Exemplo: `tests/api/v1/status/get.test.js`.
