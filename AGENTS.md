@@ -29,3 +29,10 @@ Postgres 19.0 rodando no Docker (`compose.yaml`). As credenciais do banco local 
 
 - Toda rota precisa de um teste E2E, que acessa o servidor e o banco de verdade, sem mocks.
 - Os testes ficam em `tests/`, espelhando o caminho da rota. Exemplo: `tests/api/v1/status/get.test.js`.
+
+## Fluxo de trabalho (GitHub Flow)
+
+- A `main` é a única branch de longa duração. Nunca faça commit direto nela: toda mudança entra por Pull Request.
+- Toda branch parte da `main` atualizada: `git switch main && git pull --ff-only && git switch -c nome-da-branch`.
+- Faça o merge somente depois que as verificações do PR passarem.
+- Depois do merge, atualize a `main` e apague a branch remota e a local: `git switch main && git pull --ff-only && git push origin --delete nome-da-branch && git branch -d nome-da-branch`.
