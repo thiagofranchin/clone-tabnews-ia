@@ -10,6 +10,7 @@ O TabNews é uma comunidade de conteúdo sobre programação e tecnologia, onde 
 
 - Next.js com App Router
 - JavaScript (sem TypeScript)
+- Node.js 26, fixado em `engines` no `package.json` (o CI lê de lá) e no `.nvmrc`
 
 ## Comandos
 
